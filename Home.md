@@ -1,0 +1,282 @@
+# Welcome to the paper reading notes!
+
+
+## 2021-10-14
+**Postmortem memory of public figures in news and social media**
+
+_Robert West, Jure Leskovec, and Christopher Pottsc_
+* 分析了跨度五年的新闻以及Twitter数据集，跟踪两千多个公众人物去世前后一年的mention frequency（去世时短期频率会飙升，然后急剧下降，回归到之前的水平）
+* 提取几个特征，通过Kmeans聚类得到了四类不同的pattern，“blip,” “silence,” “rise,” and “decline”
+* 通过回归分析得到更容易得到注意的人：死前很有名，年轻的，非自然死亡的
+* 长期增长最多的是艺术家，最少的是政治领导；新闻比Twitter更关心年长的人的死亡
+
+## 2021-10-21
+**Accurate Multivariate Stock Movement Prediction via Data-Axis Transformer with Multi-Level Contexts**
+
+_Jaemin Yoo, Yejun Soun, Yong-chan Park, and U Kang_
+* 提出了用于股价预测的DTML模型，加入了对股票之间动态相关性的学习。
+* DTML模型由“对于每只股票的价格使用的Time-axis attention”，“将每只股票价格分别与总体市场趋势进行Context aggregation”和“用transformer进行的Data-axis attention”三个模块组成，预测股票价格上涨或者下跌。
+* 在6个数据集上进行实验：
+  * 获得了高于其他模型的ACC和MCC；
+  * 在模拟投资中获得了更高更稳定的收益；
+  * 证实了其可以对于不同股票价格的相关性进行动态学习。
+
+## 2021-10-28
+**Exposure density and neighborhood disparities in COVID-19 infection risk**
+
+_Boyeong Hong , Bartosz J. Bonczak , Arpit Gupta , Lorna E. Thorpe ,  Constantine E. Kontokosta_
+* 收集了从2020年2月至2020年4月全纽约市个人移动设备定位信息，提出了exposure density——限定时间空间并划定空间类型的人口活动密度——用于分析“社交距离”政策在不同社区的影响程度。
+* 分析发现曼哈顿地区和布鲁克林地区的人口活动在政策之后有减少，皇后区和斯塔顿岛人口活动增加，但集中于居民区。
+* 将纽约市按社区划分进行分析，按特征划分为五个group：
+  * group1和group2中人口迁移多，且居民普遍可以居家办公，exposure density下降最多，是最不容易感染新冠的group；
+  * group4中居民人口迁移少，收入最低，普遍从事体力工作，是最易感染新冠的group；
+  * group5的居民在政策颁布之后人口活动反而更加频繁，多数为中等收入、拥有房产的中老年人，是第二容易感染新冠的group.
+* 拟合exposure density和确诊病例数、死亡率、新冠阳性检测率、致死率的关系，发现exposure density和前三者都有正相关关系。
+
+## 2021-11-04
+**Can The Crowd Identify Misinformation Objectively? The Effects of Judgment Scale and Assessor’s Background**
+
+_Kevin Roitero, Michael Soprano, Shaoyang Fan, Damiano Spina, Stefano Mizzaro and Gianluca Demartini_
+
+_ACM SIGIR 2020_
+
+* 提出问题：
+  * RQ1: 是否能够通过大众来给信息标注真实程度？这个效果是否与真实程度分级有关？
+  * RQ2: 大众标注和专家标注的结果是否具有一致性？不同分级之间的标注结果是否具有一致性？
+  * RQ3: 哪些网站是大众标注时的证据来源？
+  * RQ4: 个人背景（政治、经济、年龄等）是否会对辨别能力产生影响？
+* 设计实验：
+  * 数据集： `Politifact` 和 `ABC` 两个关于政治言论的数据集，有专家标注每条言论的真实程度。
+  * 从中均匀从每个标签（真实程度）中抽出20条言论，通过问卷的形式让每条言论被大众来标注真实程度；总共有三种问卷，其中的真实程度分级分别为3、6、100（分数越低，信息越虚假）。每一条言论要分别在3个分级中被10个不同的人标注。同时，标注者需给出支持自己答案的参考链接。
+  * 同时，问卷中有关于个人背景和认知能力的调查问题。
+* 结果分析：
+  * 用每条言论的10个评分的平均分来作为该言论的得分；参与调查的人共有约 600 人，且有一定的背景多样性
+  * RQ1 answer: 在PolitiFact中，如果把专家标注的言论（原来有6级）聚合为 01 23 45 三类，则大众评审的平均分有较高的精确度
+  * RQ2 answer: 大众评审和专家评审之间有一定的一致性，但是大众评审对6级中，0级和1级的区分程度较差；大众评审之间，无论是同一分级内还是不同分级之间的评分一致性较差（也就是说，言论的得分分布并不集中）
+  * RQ3 answer: Wikipedia 和 Youtube 是大众评审最常用的证据来源，并且他们倾向于点入搜索引擎返回的前 5 个链接
+  * RQ4 answer: 认知测试得分更高、有自由观点的人、不希望在美国南边建立边境墙的人，有更好的辨别能力
+
+## 2021-11-11
+**INPREM: An Interpretable and Trustworthy Predictive Model for Healthcare**
+
+_Xianli Zhang, Buyue Qian, Shilei Cao, Yang Li, Hang Chen, Yefeng Zheng, Ian Davidson_
+* 提出了用于得到具有可解释性、置信度高的健康预测模型INPREM
+  * 将患者的表现与输入（访问序列）做线性映射，再用softmax函数得出预测结果和各个症状对于预测结果的影响程度
+  * 生成贝叶斯神经网络，以提供结果的不确定度，让结果更加具有鲁棒性
+* 用MIMIC-III的临床数据库来测试诊断预测任务的表现，INPREM的准确度比所有基线模型都要好
+* 用真实EHR数据集来评估INPREM的风险预测能力，它的AUROC表现比所有基线模型都要好
+
+## 2021-11-20
+**Gotta Catch’Em All: Using Honeypots to Catch Adversarial Attacks on Neural Networks**
+
+_Shawn Shan, Emily Wenger, Bolun Wang, Bo Li, Haitao Zheng, Ben Y. Zhao_
+* 对于对抗攻击，不同于一般的防御方法隐藏或者修补弱点，反其道而行之，提出了新颖的honeypot/trapdoor的思想，把攻击者引到一个故意添加的更明显的弱点上去。
+* 具体方法：
+  * 训练：对于要保护的标签yt，随机选择一些其他标签的图片数据，加上特定的一个小的扰动（trapdoor trigger），标签设置为yt一起进行训练
+  * 可以多个标签同时保护，也可以对一个标签有多个trapdoor trigger来加强
+  * 检测：攻击者生成的样本会和trapdoor trigger有很高的相似度（有证明），计算cos相似度大于阈值就识别为攻击进行报警
+* 针对目前的各种攻击，在多个任务上进行了实验，证明在对模型分类准确度影响不大的情况下，可以有效检测出攻击
+* 针对几种可能的adaptive attack方法，分析说明它们不能有效地攻击这个模型
+
+## 2021-11-29
+**A Difficulty-Aware Framework for Churn Prediction and Intervention in Games**
+
+_Jiayu Li, Hongyu Lu, Chenyang Wang, Weizhi Ma, Min Zhang, Xiangyu Zhao, Wei Qi, Yiqun Liu1, Shaoping Ma_
+* 提出了基于游戏难度（perceived difficulty）的关于弃游的预测和干预模型
+* 由于每个用户对难度的标准不同提出了personalized perceived difficulty(PPD)，由于难度对用户体验会随时间发生变化提出了dynamic difficulty influence(DDI)
+* 利用上述两个concept做出预测和干预模型，并应用到两个dataset中：
+  * offline dataset为已知数据集，有两个月的历史纪录，用于预测训练，发现PPD和DDI对预测结果有很大影响，且DDI对于长期数据的预测结果影响更大
+  * online dataset是实时数据集，用于intervention，测试发现模型对于降低用户弃游率和提高用户参与度有很大作用
+
+## 2021-12-4
+**Dynamic Social Media Monitoring for Fast-Evolving Online Discussions**
+
+_Maya Srikanth, Anqi Liu, Nicholas Adams-Cohen, Jian Cao, R. Michael Alvarez, Anima Anandkumar_
+* 设计并实现了一种新颖的动态关键词搜索方法，用于跟踪和监控快速发展的在线讨论。
+  * 最终设计使用词嵌入模型来从预测时间序列模型中发现相关的关键词和指标，以帮助在关键词更新中做出决策。
+  * 允许半自动和全自动数据收集。
+  * 缩小了传统的静态关键词搜索方法与社交媒体中高度动态的数据源之间的差距。
+* 该系统建立在现代数据收集、存储和可视化工具之上。
+* 根据从#MeToo运动中收集的数据模拟了这个模型框架的应用，并分析了一个涵盖最近总统就职典礼的实际用例，结果显示了这个框架中依赖于频率和词嵌入信息的部分的有效性。
+* 未来工作将集中在时间序列预测建模上，更严格地测试不同时间序列方法的有效性，包括传统的线性时间序列模型（如ARIMA）和深度学习预测模型（如LSTM）。
+
+## 2021-12-11
+**GAG: Global Attributed Graph Neural Network for Streaming Session-based Recommendation**
+
+_Ruihong Qiu, Hongzhi Yin, Zi Huang, Tong Chen_
+* 设计一个动态流更新的图神经网络模型(GAG)，用于推荐系统。
+  * 将一段时间内（session）的用户点击 item（如某件商品） 构成一张图(Graph, G)，与用户个人信息（Global Attribute, GA）一起输入神经网络中，对下次推荐做预测。
+* 使用基于Wasserstein的水库模型，按照Wasserstein距离大小（简单地讲就是每次预测和实际点击之间的距离），距离越大（hard session），被放入水库的概率越大。每次新（new session）的流到来时，从水库和新的sessions中选取一定数量的数据再次输入模型做参数更新。这就实现了动态更新，既能够捕捉以前的、未训练好的数据，也能够加入新的数据。
+* 实验表明，本模型相比于以往的 SOTA 模型，能够达到更好的 `Recall@k` 和 `MRR@k` 指标，并且发现用户个人信息对于每个 item 的嵌入向量更新，对于结果有更大好处。
+* 实验表明，水库模型中的 hard session 和 new session 都对模型的更新、后续的预测有效果，说明这个水库模型中的数据是 informative 的。
+
+## 2021-12-18
+**Towards Personalized and Semantic Retrieval: An End-to-End Solution for E-commerce Search via Embedding Learning**
+
+_Han Zhang, Songlin Wang, Kang Zhang, Zhiling Tang, Yunjiang Jiang, Yun Xiao, Weipeng Yan, Wen-Yun Yang_
+* 提出了 DPSR：深度个性化和语义检索，以解决领先的工业规模电子商务搜索引擎中的检索语义相关但与查询词不完全匹配的项目，以及针对同一搜索查询检索对不同用户更加个性化的项目。 
+  * 开发了一种具有双塔架构的新型神经网络模型、查询塔的multi-head设计、基于注意力的损失函数、负采样方法、高效的训练算法和人工监督数据
+* 进行了嵌入可视化、离线评估和在线 AB 测试，以表明该检索系统可以帮助找到语义相关的项目并显着改善用户的在线搜索体验，结果表明：
+  * DPSR可以在消除歧义、语意匹配（包括纠错），比所有基线模型在准确度上的评分都要好
+  * 加入用户个性化信息（用户性别、购买力、浏览记录等），在检索准确率上有明显进步
+  * DPSR的离线索引构建和在线最近邻搜索的效率极高，大幅度降低了延迟，提高了吞吐量
+
+## 2022-01-24
+**Modeling Dwell Time Engagement on Visual Multimedia**
+
+_Hemank Lamba, Neil Shah_
+* 背景：近年来，以图像和图像形式的多媒体内容有巨大的增长。停留时间(dwell time)可以用来表示观众对内容的engagement，用于推荐系统，但存在购买虚假观看次数的情况。
+* 根据观众的停留时间建模多媒体内容的engagement，分为行为建模和异常检测两个部分
+  * 个体建模：提出了一个简洁、可解释的参数模型，对循环/非循环的媒体内容、观众这三种engagement的分布进行建模。
+  * 聚合建模：利用 Copula 来保存多变量依赖结构并模拟参数的联合分布。
+  * 证明提出的聚合模型可用于发现异常engagement行为。实验表明，能够针对模拟攻击实现稳健的异常检测，并能检测真实数据上的异常engagement行为，可以对应到虚假参与或者极端攻击性内容。
+
+## 2022-02-08
+**Diamond-Miner: Comprehensive Discovery of the Internet’s Topology Diamonds**
+
+_Kevin Vermeulen, Justin P. Rohrer, Robert Beverly, Olivier Fourmaux Timur Friedman_
+* 目前技术由于高负载和时间问题，很难在因特网规模下给出准确完整的负载平衡路径，常用的single path traceroute和multipath traceroute都存在不足
+* 提出了Diamond-Miner方法，可以在Internet规模下画出完整可靠的拓扑结构，应用在IPv4网络中获得的连接数量比其他已有Internet map多出64%
+* 采取round based algorithm, 同时处理所有的节点状态:
+  * Input: 前一round得到的拓扑
+  * Output: 每个TTL所需要的额外的packet数量
+* 评估结果发现D-Miner相比传统multipath方法可以大幅度节约时间，并且能有效确保准确率和完整度
+
+## 2022-02-13
+**Oblique: Accelerating Page Loads Using Symbolic Execution**
+
+_Ronny Ko, James Mickens, Blake Loring, Ravi Netravali_
+* 页面加载时间决定了用户的上网体验，并且这一时间主要由网络传输延迟决定
+* 目前大部分网络流量来自移动用户，这些网络流量有大部分仍然是 3G/4G，并且 5G 也会有时候有较高延迟；并且90%以上的应用层协议是HTTPS，在加速加载的同时需要考虑安全问题
+* 现有的 RDR 方法可能会泄露用户信息；现有的 Vroom 方法难以外包给第三方，因为需要分析大量的数据，同样存在泄露信息的隐患。
+* 提出了Oblique加速器，通过离线的、符号化的页面加载，提前解析出所需要的url，来加速用户方的页面加载。
+* Oblique加速器首先具体化且符号化地加载页面，遍历尽可能多的用户参数，根据参数生成constraint tree，其中的非叶节点就是每个用户参数（，边为这些参数满足的条件，叶子节点为所需要的url。这棵树会由内容提供商嵌入html中，传输给用户。用户在解析html前，用户只需要用自己的参数从这棵树的根走到叶节点即可得到他所需要prefetch的url，进行prefetch。
+* 通过SpeedUp Index和Prefetch Hit Rate评估三种加速器，发现Oblique相比RDR有更好的加速效果，以及更高的prefetch hit rate
+
+
+## 2022-02-20
+**Congestion Detection in Lossless Networks**
+
+_Yiran Zhang, Yifan Liu, Qingkai Meng, Fengyuan Ren_
+* 无损网络依靠逐跳流量控制来保证在正常操作下零数据包丢失。但是，逐跳拥塞控制会产生一些副作用，包括线路拥塞、不公平甚至死锁。因此，需要端到端拥塞控制
+* 现有的拥塞检测方法中，交换机无法区分由拥塞和暂停引起的队列累积。因此，未拥塞的端口可能会被错误地视为拥塞的端口
+* 根据仿真和实验表明，在交换机ON-OFF的发送模式下，一个端口是否发送拥塞是不确定的。因此本文提出了三元状态定义：非拥塞(0)，拥塞(1)，不确定(/)，一旦ON发送模式转化为ON-OFF发送模式，进入未确定状态。进而提出TCD(Ternary Congestion Detection)的检测方法，从而交换机可以识别出某个流是产生拥塞的原因，或不确定(不确定其为产生拥塞的原因或拥塞的受害者):
+  * 实验设置了一个受害者场景，证明TCD可以准确地检测拥塞和不确定状态，从而使受害流受益
+  * 将TCD与拥塞控制办法结合:拥塞的流量应该大幅降低其速率，因为它们是拥塞的真正原因; 仅通过未确定端口的流量（即未确定流量）应进行温和的速率调整。首先在受害者流场景中使用TCD评估DCQCN，DCQCN加TCD比DCQCN获得更好的平均FCT；后在现实负载中，带有TCD的DCQCN也实现了更好的FCT slowdown
+  * 案例研究表明，现有的拥塞控制算法通过与TCD相结合可以获得更好的性能，证实了准确的拥塞检测对于拥塞控制具有重要意义
+
+## 2022-03-06
+**Identifying Coordinated Accounts on Social Media through Hidden Influence and Group Behaviours**
+
+_Karishma Sharma, zhou Zhang, Emilio Ferrara, Yan Liu_
+* 提出一种技术，可以直接根据用户在社交媒体上的活动推断出他们的集体行为进而检测协作账户
+* 这种方法独立于语言、元数据或平台特定特征，因此可以跨平台和语言或虚假信息活动起源的国家/地区进行推广。 
+* 该模型的上述特征也可以很容易地融入到其他模型中。
+* 通过对俄罗斯干扰和COVID-19数据集的分析，调查了已识别的协调账户的行为，发现协调账户之间的影响更高，并且随着时间的推移，协调账户彼此之间的影响下降得更快。
+
+## 2022-03-14
+**Adaptive Transfer Learning on Graph Neural Networks**
+
+_Xueting Han, Zhenhuan Huang, Bang An, Jing Bai_
+* 提出了一个新的用于GNN迁移学习的范式，可以在调参阶段自适应地选择辅助任务，并将其与目标任务相结合，最终达到提高graph表现的结果：
+  * 设计Generic Auxiliary Loss Transfer Learning Framework，将预训练时辅助任务的损失值也算入到调参操作当中，解决了GNN自监督学习中预处理和调参阶段得到的结果差异较大的问题
+  * 设计Adaptive Auxiliary Loss Weighting using Task Similarity，用任务损失梯度的余弦相似度作为评判辅助任务和目标任务相关性的依据，利用元学习，训练出了weighting model用于给任务设置参数
+* 在从头学习和预训练两种模式下分别用大量数据进行了实验，证明提出的AUX-TS在两种模式下均可行
+* 通过一系列分析证明了AUX-TS比其他baseline对于GNN而言更有效
+
+## 2022-03-22
+**Prism: Proxies without the Pain**
+
+_Yutaro Hayakawa, LINE Corporation; Michio Honda, University of Edinburgh; Douglas Santry, Apple Inc.; Lars Eggert, NetApp_
+* 提出了一个新的后端存储服务器的架构，解决了传统存储服务器架构的前端服务器的CPU和带宽瓶颈问题：
+  * 传统的存储服务器架构是由一个服务器担任前端，所有数据经过该前端转发给用户，这使得前端服务器的负载较大，既需要对数据进行加密（CPU），又需要占用带宽。本文则利用前端仅处理用户请求，随后将TCP连接迁移到对应的后端服务器上，让后端服务器直接与用户交互，有效利用后端的CPU及带宽。
+  * 本文利用Linux的新特性以及TCP Handoff协议，设计了2-phase TCP Handoff，解决了原有的迁移协议中的问题。具体来说，需要先对交换机进行阻塞，防止任何数据转发；等待TCP迁移完毕后，重新让交换机开始转发。
+  * 同时还利用可编程的交换机，设计了运行在服务器上的软件栈，来实现Prism的功能。
+* 实验：搭建了传统的前端服务器架构与Prism做对比，结果显示Prism的CPU总利用率和总带宽远高于传统架构，前端服务器不再是瓶颈，后端服务器的CPU和带宽得到充分利用。
+
+## 2022-03-27
+**The echo chamber effect on social media**
+
+_Matteo Cinelli, Gianmarco De Francisci Morales, Alessandro Galeazzi, Walter Quattrociocchi, Michele Starninib_
+* 探讨不同社交平台上信息的极化程度以及“回声室”形成与否
+  * 根据用户发布/赞的内容的得分平均得到一个用户对于某个话题的倾向程度；通过直接（如关注，点赞）或间接（如在同一个内容下评论）的社交关系构建拓扑图表示社交网络上的关系结构
+  * 通过计算某个用户的倾向和邻居节点的平均倾向，可以得到社交平台上相似观点人群的剧集程度
+  * 利用经典流行病传播模型SIR，可以探究种子节点（最初传播者）对于被传播的人群是否有影响，即是否有回声室效应
+* 结论：不同内容曝光算法会导致不同社交媒体上内容消费的差异，不同平台在网络结构中的同质模式和向志趣相投的用户传播信息的偏差方面存在显着差异
+
+## 2022-04-03
+**Global evidence of expressed sentiment alterations during the COVID-19 pandemic**
+
+_Jianghao Wang, Yichun Fan, Juan Palacios, Yuchen Chai, Nicolas Guetta-Jeanrenaud, Nick Obradovich, Chenghu Zhou & Siqi Zheng_
+* 测量COVID-19疫情和相关政策干预对人们情绪的影响
+  * 数据集：使用 100 多个国家/地区的 6.54 亿个带位置标记的推文（Twitter和Weibo），覆盖 74% 的世界人口
+  * 用多语言BERT模型 + 逻辑回归分类器来计算情绪指数，设计了两个指标：情绪下降和恢复半衰期。
+  * 另外两个分析方法：断点回归设计（regression discontinuity design，RDD），合成控制方法（Synthetic Control Method，SCM）
+* 结论：
+  * 疫情在全球都导致情绪出现急剧下降，随后出现不对称、缓慢的复苏，国家之间差异很大。
+  * 探讨了各国情绪变化与疫情严重程度、治理、文化之间的关系：确诊病例越多的国家情绪下降幅度越大，治理效率指数高的国家恢复更快，文化松散的国家情绪下降更多。
+  * 研究了封锁的影响，运用SCM方法，平均而言，封锁政策之后会出现一个小的积极情绪变化。
+
+## 2022-04-10
+**FedFast: Going Beyond Average for Faster Training of Federated Recommender Systems**
+
+_Khalil Muhammad, Qinqin Wang, Diarmuid O‘Reilly-Morgan, Elias Tragos, Barry Smyth,Neil Hurley, James Geraci, Aonghus Lawlor_
+* 提出FedFast，一种使用深度神经网络和联邦学习进行准确分布式推荐的方法
+  * ActvSAMP：新的采样策略，先将用户分组再从每组中均匀采样
+  * ActvAGG：新的聚合策略，更新分组并用每组的代表更新同组的用户的嵌入向量
+* 通过利用用户meta data的相似性，显著提高了训练联邦推荐模型所需的收敛速度
+* 使用四个真实世界的数据集针对标准的集中式和联邦学习基线评估FedFast
+  * FedFast在收敛速度和准确性方面优于联邦学习基线
+  * 能够获得与集中训练模型相似的推荐性能，并且在大多数情况下与BPR相当。
+
+## 2022-04-17
+**Evaluation of individual and ensemble probabilistic forecasts of COVID-19 mortality in the United States**
+
+_US COVID-19 Forecast Hub_
+* 团队收集了90+新冠预测模型以及他们的预测数据，并且选取其中的28个构建了集合模型
+* 本篇paper聚焦于死亡人数预测，设置一个基本模型COVIDhub-baseline, 测试了集合模型和其他独立模型的表现：
+  * 每个模型在不同时间段内的表现不同，集合模型的在全时段内的表现均在前50%
+  * 通过对每周预测结果观察，集合模型除却1 week horizon中有3周低于baseline，其余周数均优于baseline和独立模型的预测均值
+  * 在不同的疫情浪潮中，集合模型的表现有好有坏
+  * 基于不同地区的预测结果分析中，只有集合模型在所有地区的表现都优于baseline
+  * horizon时期越长，模型表现越差
+* 总体上集合模型表现优异，但是仍存在部分问题，团队认为未来预测中还是需要使用多模型研究
+
+
+## 2022-04-24
+**Performance-Adaptive Sampling Strategy Towards Fast and Accurate Graph Neural Networks**
+
+_Minji Yoon, Théophile Gervet, Baoxu Shi, Sufeng Niu, Qi He, Jaewon Yang_
+* 由于现实世界图网络比较庞大，无法对每个节点的所有邻居节点都计算隐藏层向量
+* 提出PASS：一种可学习的图卷积网络采样方法。
+  * 以往的采样策略主要是针对采样出来的邻居节点的方差来做学习，未考虑实际任务的准确率。
+  * 相比于以往的采样策略，这个策略的参数更新是利用任务的Performance，像一般的监督学习那样对参数来做梯度下降。这就可以使得采样策略直接与模型的学习情况相挂钩。
+* 文章给出了这种算法计算梯度的数学公式及证明，并且直观上分析了某个邻居的采样概率会增大的原因。
+* 使用七个公开的数据集和两个领英提供的数据集，以若干个以往论文中的采样器作为baselines，评估了PASS的有效性、鲁棒性及复杂度。
+  * 在所有数据集上，准确率均超过了所有其他的采样器
+  * 在添加噪音的情况下，PASS的准确率没有明显下降，而其他采样器的准确率明显下降
+  * 与不做采样的注意力机制GAT相比，PASS的耗时大大小于GAT
+
+## 2022-05-01
+**TIPRDC: Task-Independent Privacy-Respecting Data Crowdsourcing Framework for Deep Learning with Anonymized Intermediate Representations**
+
+_Ang Li, Yixiao Duan, Huanrui Yang, Yiran Chen, Jianlei Yang_
+* 深度学习的成功很大一部分来源于庞大的训练数据集，而近年大众来对隐私的关注和顾虑阻碍了数据集的生成和使用
+* 作者意在提出一种可以在本地运行的特征提取器，将原始数据提取成中间表示，既让攻击者无法还原出原本数据，又尽可能的保留原始数据的信息
+* 提出TIPRDC
+  * PAT算法模拟隐私攻击者和防御者之间的博弈，从而优化特征提取器 强迫它必须隐藏隐私u
+  * 用MAXMI来最大化信息不丢失，采用了Jensen Shannon的办法来度量互信息的下界
+  * lamda的值表示对隐私的保护程度，发现0.9是较好的权衡保护隐私和保留信息的lamda值
+* 在图像数据集CelebA，LFW和文本数据集DIAL上实验
+  * 相比于基线方法，在保护隐私的同时，TIPRDC在分类学习的准确率也很高
+  * TIPRDC也有高的可移植性，在一个数据集上训练，对另个数据集也同样有效
+
+
+## 2022-05-08
+**One Billion Apples’ Secret Sauce: Recipe for the Apple Wireless Direct Link Ad hoc Protocol**　<br>
+_Milan Stute, David Kreitschmann, Matthias Hollick_
+* 通过逆向工程找到AWDL的实现原理。
+* 进行实验测试AWDL各流程的性能，包括Master election, sync performance和channel activity。
+* 基于实验，分析AWDL实现的各项性能指标，指出其在安全性上的不足。
+* 发布面向AWDL的Wireshark dissector。
+
