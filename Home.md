@@ -289,11 +289,11 @@ _Eugene Bagdasaryan, Vitaly Shmatikov_
 * 提出了防御这种代码注入攻击的方法：代码发布者发布原始模型的计算图，用户在做训练时检查计算图是否跟发布者的计算图一致。如果不一致，说明代码被篡改过。这样就能够检测到后门。
 
 ## 2022-07-10
-**EarFisher: Detecting Wireless Eavesdroppers by Stimulating and Sensing Memory EMR**
+**EarFisher: Detecting Wireless Eavesdroppers by Stimulating and Sensing Memory EMR** <br>
 _Cheng Shen, Jun Huang_
 * 窃听一直是无线通信的威胁，在public场景中攻击者很容易破解加密密钥而获得隐私信息。现有的检测无线窃听者的方法一般是通过射频泄漏，但这种泄漏非常微弱，且无论是合法接收者还是窃听者，在接收信号包的过程中都会产生泄漏，这种方法无法区分二者。
 * 在接收信号过程中，合法接收者只会接收目的地址是该设备地址的包，而窃听者会接收所有包；又因为在包写入内存的过程中会产生电磁辐射EMR，因此给EarFisher启发——抛出诱饵，若存在设备接收信号高于正常值，判定为窃听者
-* EarFisher System：第一个可以在较长距离检测窃听者，而且将其与合法接收者分开的系统
+* EarFisher System：第一个可以在较长距离检测窃听者，而且将其与合法接收者区分开的系统
   * 由仿真器和探测器组成，仿真器会发送使用虚拟接收地址伪造的诱饵数据包来刺激窃听者，在窃听者写入memory时发出电磁辐射EMR，探测器通过检测EMR的激增，来检测窃听者
   * 每个设备的EMR图谱不同，可以通过子时钟的频率和间隔区分不同设备
   * 检测需要较大的FFT窗口来排除噪声，为防止干扰正常流量和提醒窃听者，EarFisher将大块诱饵包分成小块，伪装成正常的网络流量，实际上是一个个简短的刺激
