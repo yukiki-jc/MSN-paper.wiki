@@ -299,3 +299,13 @@ _Cheng Shen, Jun Huang_
   * 检测需要较大的FFT窗口来排除噪声，为防止干扰正常流量和提醒窃听者，EarFisher将大块诱饵包分成小块，伪装成正常的网络流量，实际上是一个个简短的刺激
   * 实验中，实现了很高的召回率，且不会产生误报；为提高性能，可以优化EarFisher的节点部署来扩大监测范围，减少盲点
 
+
+## 2022-08-07
+**Make Lead Bias in Your Favor: Zero-shot Abstractive News Summarization** <br>
+_Chenguang Zhu, Ziyi Yang, Robert Gmyr, Michael Zeng, Xuedong Huang_
+* Lead Bias指的是，新闻的前几句话包含了较多的重要信息。以往用于生成文章总结的模型，往往会关注到这几句话，而对正文关注比较少。一旦文章前几句话包含了较多无用信息，或者是语序变化，都会使得这些模型效果变差。另外，现有模型大多是有监督训练，然而有专家写好的总结（ground truth）的新闻数量比较少，难以训练泛化能力强的模型。
+* 作者提出，将Lead Bias作为summary的label，而不需要专家提前写好summary；在大量数据上进行预训练，随后可以在下游任务上做zero-shot prediction，不需要下游数据集上做fine-tuning。
+  * BART和T5作为基础模型。将文章切分成前三句话（Lead-3）和剩余部分（Rest）。预训练任务是：输入Rest，预测文章的Lead-3.预训练结束后，模型就有了提取正文信息的能力。
+  * 随后直接在下游任务上评估模型。zero-shot：输入整篇文章，输出文章的summary，不需要fine-tuning、不需要提前知道下游任务数据。结果显示，在zero-shot的模型中，本文的模型效果最好。在一些数据集上，本文的模型超过了 Unsupervised Model。然而与Supervised Model仍有一定差距。
+  * 统计了预训练的模型生成的文本与Lead-3之间的重合程度，发现预训练模型的重合程度，比未预训练模型的重合程度更低，即预训练并不会使得文本更加关注Lead-3。
+  * 让专家对不同模型生成的summary的可读性和相关性评分，结果显示，预训练模型生成的summary比未经过预训练的模型可读性更高，比Lead-3的相关性更高，即预训练模型生成的summary比Lead-3更好地总结了文章。
