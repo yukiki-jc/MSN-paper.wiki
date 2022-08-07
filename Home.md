@@ -300,6 +300,17 @@ _Cheng Shen, Jun Huang_
   * 实验中，实现了很高的召回率，且不会产生误报；为提高性能，可以优化EarFisher的节点部署来扩大监测范围，减少盲点
 
 
+## 2022-07-31
+**Ekya: Continuous Learning of Video Analytics Models on Edge Compute Servers** <br>
+_Romil Bhardwaj, Zhengxu Xia, Ganesh Ananthanarayanan, Junchen Jiang, Yuanchao Shu, Nikolaos Karianakis, Kevin Hsieh, Paramvir Bahl, Ion Stoica_
+* video analytics利用边缘服务器处理视频数据，但压缩模型容易导致数据漂移，利用continuous learning（retraining）可以解决数据漂移但是会消耗资源从而导致预测工作的准确度下降。可以通过调整超参的方式实现资源的合理利用。
+* 文章提出了一个新的调度方法，可以更加高效的完成retraining的工作，同时尽量保证预测工作的准确度。
+  * fair scheduler：给每个job分配同等的资源，在此基础上每次都选择能获得更高accuracy的参数，会导致retraining job剥夺prediction job的资源过多，预测效果不是最佳
+  * smarter scheduler：按照效率分配资源，优先给占CPU时间短、acc高的任务分配资源，可以获得更高效率，得到更好的预测结果
+  * thief scheduler & Micro-profiling：最终结构。micro-profiling根据数据库里存储的历史超参和准确度信息进行一个简短评估，thief scheduler初始化为fair scheduler，根据micro-profiling的评估结果选取超参，再在各任务间调整资源分配，直到达到最佳效果
+* evaluation证明ekya的表现比不同配置的fair scheduler都要好，并在不同数据集上都表现良好
+
+
 ## 2022-08-07
 **Make Lead Bias in Your Favor: Zero-shot Abstractive News Summarization** <br>
 _Chenguang Zhu, Ziyi Yang, Robert Gmyr, Michael Zeng, Xuedong Huang_
