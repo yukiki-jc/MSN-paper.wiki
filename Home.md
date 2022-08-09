@@ -300,7 +300,7 @@ _Cheng Shen, Jun Huang_
   * 实验中，实现了很高的召回率，且不会产生误报；为提高性能，可以优化EarFisher的节点部署来扩大监测范围，减少盲点
 
 ## 2022-07-17
-** Randomized Last-Level Caches Are Still Vulnerable to Cache Side-Channel Attacks! But We Can Fix It** <br>
+**Randomized Last-Level Caches Are Still Vulnerable to Cache Side-Channel Attacks! But We Can Fix It** <br>
 _Wei Song, Boya Li_
 * The concept of cache side-channel attacks and its threats
 * Reintroduce two state-of-the-art way against cache side-channel attacks: cache randomization and skewed cache
