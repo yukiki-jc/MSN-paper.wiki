@@ -299,6 +299,16 @@ _Cheng Shen, Jun Huang_
   * 检测需要较大的FFT窗口来排除噪声，为防止干扰正常流量和提醒窃听者，EarFisher将大块诱饵包分成小块，伪装成正常的网络流量，实际上是一个个简短的刺激
   * 实验中，实现了很高的召回率，且不会产生误报；为提高性能，可以优化EarFisher的节点部署来扩大监测范围，减少盲点
 
+## 2022-07-17
+** Randomized Last-Level Caches Are Still Vulnerable to Cache Side-Channel Attacks! But We Can Fix It**<br>
+_Wei Song, Boya Li_
+* The concept of cache side-channel attacks and its threats
+* Reintroduce two state-of-the-art way against cache side-channel attacks: cache randomization and skewed cache
+* Reveal that the state-of-the-art method is still vulnerable to carefully planned attacks, where attackers gains a high possibility of breaching the system through repeated trials.
+* Amend the above method by: 1. perform more frequent randomization and apply certain tricks to compensate for the lost performance 2. drop the "clear" instruction sets which might benefit the attackers 3. improve the existing evaluating criteria.
+* Furthermore, the researchers proposed a schema using normal caches rather than skewed caches while achieving the same performance and safety standards.
+
+
 
 ## 2022-07-31
 **Ekya: Continuous Learning of Video Analytics Models on Edge Compute Servers** <br>
