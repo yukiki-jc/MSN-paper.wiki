@@ -309,6 +309,13 @@ _Wei Song, Boya Li_
 * Furthermore, the researchers proposed a schema using normal caches rather than skewed caches while achieving the same performance and safety standards.
 
 
+## 2022-07-24
+**FLOP: Federated Learning on Medical Datasets using Partial Networks** <br>
+_Qian Yang, Jianyi Zhan, Weituo Hao, Gregory P. Spell, Lawrence Carin_
+* 研究在联邦学习框架中共享部分模型(FLOP)对医疗数据集的影响； 
+* 将 FLOP 算法应用于不同的模型架构(3 层 CNN、VGG11、CovidNet、ResNet50、MobileNet-v2、ResNetXt)，并利用基准数据(Fashion-MNIST、CIFAR-10)和真实的世界医学数据（COVIDx、Kvasir）进行大量实验； 
+* 得出结论：FLOP 允许拥有小型本地数据集的客户（如医院）之间进行协作，训​​练获得比BASEILINE FedAvg更好的机器学习模型，同时保护隐私。
+
 
 ## 2022-07-31
 **Ekya: Continuous Learning of Video Analytics Models on Edge Compute Servers** <br>
