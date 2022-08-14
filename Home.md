@@ -337,3 +337,17 @@ _Chenguang Zhu, Ziyi Yang, Robert Gmyr, Michael Zeng, Xuedong Huang_
   * 随后直接在下游任务上评估模型。zero-shot：输入整篇文章，输出文章的summary，不需要fine-tuning、不需要提前知道下游任务数据。结果显示，在zero-shot的模型中，本文的模型效果最好。在一些数据集上，本文的模型超过了 Unsupervised Model。然而与Supervised Model仍有一定差距。
   * 统计了预训练的模型生成的文本与Lead-3之间的重合程度，发现预训练模型的重合程度，比未预训练模型的重合程度更低，即预训练并不会使得文本更加关注Lead-3。
   * 让专家对不同模型生成的summary的可读性和相关性评分，结果显示，预训练模型生成的summary比未经过预训练的模型可读性更高，比Lead-3的相关性更高，即预训练模型生成的summary比Lead-3更好地总结了文章。
+
+## 2022-08-14
+**Throttling Twitter: an emerging censorship technique in Russia** <br>
+_Diwen Xue, Reethika Ramesh, Valdik S S, Leonid Evdokimov, Andrey Viktorov, Arham Jain, Eric Wustrow, Simone Basso, Roya Ensafi_
+* 以往的审查机制主要是通过禁止访问一些内容（比如网站），俄罗斯对推特使用限速来让用户主动的不使用推特
+* 文章主要是揭露俄罗斯是如何实现这种限速的：
+  * 吞吐量被控制在130-150kbps之间，一旦超过某一速率，就开始在任意方向（上传/下载）丢包，导致对话中的gap，其时长可以达到5个RTT以上
+  * 触发器是Client Hello中的SNI字段，如果包含了敏感的推特相关域，就会触发限速
+  * 不对称性：只能在俄罗斯境内触发，所以作者找了俄罗斯当地的积极分子合作
+  * throttle解析包来获取域名，而不是简单的字符串匹配
+  * 使用基于RTT的技术，可以知道是在哪一跳被限流；发现限流装置（throttle）离用户很近，并且与blocker是分开部署的，表明俄罗斯从以前分散的、由 ISP 控制的审查模式转变为更加集中的模式，赋予当局单方面施加限制的巨大权力
+* 从用户和服务器端的角度，提出避开限流的方法：
+  * client：拆分或预先触发 Client Hello，或使用加密代理
+  * server：网站对SNI加密
