@@ -351,3 +351,16 @@ _Diwen Xue, Reethika Ramesh, Valdik S S, Leonid Evdokimov, Andrey Viktorov, Arha
 * 从用户和服务器端的角度，提出避开限流的方法：
   * client：拆分或预先触发 Client Hello，或使用加密代理
   * server：网站对SNI加密
+
+## 2022-08-21
+**A Nationwide Census on WiFi Security Threats:Prevalence, Riskiness, and the Economics** <br>
+_Di Gao, Hao Lin, Zhenhua Li, Feng Qian, Qi Alfred Chen, Zhiyun Qian, Wei Liu, Liangyi Gong, Yunhao Liu_
+* Collaborate with WiFiManager and developed WiSC (Wifi security checker)
+* WiSC detects 1)ARP spoofing by checking the existence of double MAC in the ARP cache table 2)DHCP spoofing by cross checking with the last-secure-connection record 3) TCP/DNS attacks by sending out phishing packets with unreachable ip address or non-exist domain names
+* In the nationwide measurement, WiFi attacks have been detected on at least 3.92% of all the 19M APs, among which TCP, DNS, ARP and DHCP attacks accounts for 57%, 17% ,16%, 12% respectively.
+* Reveals the ad-injection economy system where attackers, hired by ad companies, inject ads on compromised Wifi networks and rely on third-party legitimate web analytic service providers to account for their performance and thus get paid.
+
+
+
+
+
