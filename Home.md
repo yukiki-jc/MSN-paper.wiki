@@ -360,6 +360,14 @@ _Di Gao, Hao Lin, Zhenhua Li, Feng Qian, Qi Alfred Chen, Zhiyun Qian, Wei Liu, L
 * In the nationwide measurement, WiFi attacks have been detected on at least 3.92% of all the 19M APs, among which TCP, DNS, ARP and DHCP attacks accounts for 57%, 17% ,16%, 12% respectively.
 * Reveals the ad-injection economy system where attackers, hired by ad companies, inject ads on compromised Wifi networks and rely on third-party legitimate web analytic service providers to account for their performance and thus get paid.
 
+## 2022-08-28
+**Expert-augmented machine learning** <br>
+_Efstathios D. Gennatasa, Jerome H. Friedmanb, Lyle H. Ungarc, Romain Pirracchio_
+* 提出了专家评价和机器学习相结合的可用于医学辅助诊断的模型，可以在训练完之后在不同数据集上都能得到较好的结果
+* 用RuleFit找到126条和死亡概率相关的rule，由专家评判这些rule和死亡的相关联性，将专家评价与经验评价的差值放入模型中继续学习，提高预测准确性
+* 发现了医疗机器学习中存在的干扰因子：在实验中机器可以发现rule与干扰因子的相关性并将其计算在模型中，而专家评判不一定能发现干扰因子存在
+* 作者认为其中存在trade-off：选取更少的专家与机器意见相近的rule能使模型表现更好，但当rule太少的时候，performance反而会下降
+
 
 
 
