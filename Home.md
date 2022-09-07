@@ -369,6 +369,12 @@ _Efstathios D. Gennatasa, Jerome H. Friedmanb, Lyle H. Ungarc, Romain Pirracchio
 * 作者认为其中存在trade-off：选取更少的专家与机器意见相近的rule能使模型表现更好，但当rule太少的时候，performance反而会下降
 
 
-
+## 2022-09-04
+**Global monitoring of the impact of the COVID-19 pandemic through online surveys sampled from the Facebook user base** <br>
+_Christina M.Astley, Gaurav Tulib, Kimberly A.Mc Cordb, Emily L.Cohnb, Benjamin Raderb, Tanner J.Varrelmanb, Samantha L.Chiuf， Xiaoyi Dengf, Kathleen Stewartg, Tamer H.Faragh, Kristina M.Barkumeh, Sarah LaRoccah, Katherine A.Morrish, Frauke Kreuterf, John S.Brownstein_
+* 研究的数据来源基于马里兰大学全球 COVID 趋势和影响调查 (UMD-CTIS)，它是最大的远程全球健康监测系统，包括了截至2020年12月来自所有114个国家/地区的约3000万份回复，其调查权重可根据参与回复的人数和各地的人口统计数据进行调整。
+* 使用几种比较经典的机器学习模型，输入特征是自我报告的年龄-性别类别和受调查参与者的症状，实现使用全球监测数据预测个体 COVID-19 阳性检测结果的症状的目标，并且得到了有意义的特征重要性分析结果。
+* 建立全球模型预测当地 COVID-19 病例趋势，对疾病症状监测信号和人类社会感知检测信号进行基准测试，证明了在 UMD-CTIS 抽样或政府数据不足的地区的潜在效用。
+* 尽管随机采样、响应缺失、覆盖范围和测量误差对工作存在一定限制，但 UMD-CTIS 有可能提升现有的 COVID-19 监测系统以及其他尚未确定的新全球健康威胁。
 
 
