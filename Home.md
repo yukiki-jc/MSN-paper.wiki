@@ -400,3 +400,21 @@ _Paridhi Maheshwari, Nihal Jain, Praneetha Vaddamanu, Dhananjay Raut, Shraiysh V
   * 分别存在距离、分类、错误匹配的loss，用于改善模型效果
 * 实验部分，选取了另一个对抗学习模型，其结构与本模型的Generator相似，但利用对应图像类别进行训练。作者提出的模型及其各种变体在可见样本的数据集上均优于极限模型，但在不可见样本的数据集（0样本测试）上低于基线模型
 * 在下游任务中，利用颜色的信息可以显著提高搜索效果，证明该模型可以有效的捕捉颜色意图。
+
+## 2022-10-01
+**Understanding 5G Performance for Real-world Services: a Content Provider’s Perspective** <br>
+_Xinjie Yuan, Mingzhou Wu, Zhi Wang, Yifei Zhu, Ming Ma, Junjian Guo, Zhi-Li Zhang, Wenwu Zhu_
+* 利用现有的测量方法，测试了SA 5G在内容供应商content provider(CP)层面的表现
+* 收集快手用户数据集，包括用户每个时间片(10s)内的设备型号、ISP、电池电量等
+* 端到端网络实验：
+  * Broadcasters to Servers过程中，SA 5G可以降低延迟，表现比4G和NSA 5G好。各运营商下的延迟表现不同
+  * Servers to Viewers过程中，SA 5G提供更快的下载速度，并且有更低的重加载比例，体现出更好的带宽和稳定性
+  * Broadcaster-to-Viewer过程中，SA 5G在多处提供了更低的延迟
+* 无线连接网络实验：
+  * 当同一类型网络用户增加，SA 5G相比于4G的下载速度下降比率更大，说明SA 5G对于access density更加敏感
+  * SA 5G对于水平切换有更大的容忍度，可以将水平切换导致的重加载降低至最小
+  * SA 5G不一定比4G更耗电，更高的无线带宽不一定比较低的更耗电
+* 核心网络实验：
+  * SA 5G中，用户平均5-6跳可以到达网关，比4G更快
+  * 网关到服务器的距离越短，RTT越短
+* 提出新的重加载策略，利用动态水位更大程度发挥5G优势
