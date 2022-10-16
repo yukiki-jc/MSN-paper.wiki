@@ -419,7 +419,7 @@ _Xinjie Yuan, Mingzhou Wu, Zhi Wang, Yifei Zhu, Ming Ma, Junjian Guo, Zhi-Li Zha
   * 网关到服务器的距离越短，RTT越短
 * 提出新的重加载策略，利用动态水位更大程度发挥5G优势
 
-## 2022-10-7
+## 2022-10-07
 **Fed2: Feature-Aligned Federated Learning** <br>
 _Fuxun Yu, Weishan Zhang, Zhuwei Qin, Zirui Xu, Di Wang, Chenchen Liu, Zhi Tian, Xiang Chen_
 * 联邦学习通过聚合本地节点的协作训练结果，从分散的数据中学习到全局结果，但通过FedAvg进行的常规基于坐标的模型平均会忽略每个参数编码的随机性，可能会遭受结构特征错位的困扰。
