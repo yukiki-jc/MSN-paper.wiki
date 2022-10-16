@@ -429,3 +429,16 @@ _Fuxun Yu, Weishan Zhang, Zhuwei Qin, Zirui Xu, Di Wang, Chenchen Liu, Zhi Tian,
   * 联合学习过程中，作者提出了一种特征配对平均方案，以确保对齐的特征分布，并在IID或非IID场景下保持没有特征融合冲突。
 * 最终，Fed 2可以有效地提高在广泛的同质和异构设置下的联合学习收敛性能，具有出色的收敛速度、精度和计算、通信效率。
 * 实验部分，作者在CIFAR10和cifar100上使用图像分类任务来评估他们的模型。对于本地数据分布，同时考虑IID和非IID场景。比较了包括FedAvg, FedMA和FedProx在内的最新 (SOTA) 成果，证明了他们框架的训练效率和收敛优势。
+
+## 2022-10-16
+**Evaluating Human-AI Hybrid Conversational Systems with Chatbot Message Suggestions** <br>
+_Zihan Gao, Jiepu Jiang_
+* 本文主要研究复杂的Q&A系统中，AI Chatbot提供的suggestion起到的作用，以及为什么能够起到这个做用。
+* 设计了一个Q&A系统，对话中需要参与者回答最后一个问题。系统使用了4个不同的 ChatBot AI 模型提供 suggestions，其中三个为基于检索的模型，一个为基于生成的模型。四个之中两个是高质量模型，能够生成较为准确的回答（均为检索模型），另外两个是低质量模型。
+* 另外，系统中还有两个变量：是否提前将suggestion放到回答框中；提供的suggestions的个数1/3/5。
+* 数据集采用 Wizard of Wikipedia，包含 90 个对话。基于以上变量，为每个Chatbot设计了问答测试，baseline为纯人类作答（无suggestion）。作者将这些问答测试发布在Amazon Turk上众包作答，随后发布任务众包评价，为每个作答得到一系列的quality评分。
+* Efficiency研究：通过对比作答时间，发现有Chatbot的测试平均回答时间更低，并且高质量Chatbot的回答时间更低；另外，作者研究了击键次数与回答长度的比值，发现有Chatbot的这个比值低于1的更多，说明人们倾向于点击Suggestion来作答。
+* Quality研究：通过统计高质量、低质量Chatbot以及baseline的作答quality，发现低质量Chatbot的作答quality会比纯人类作答更低。通过回归分析发现，suggestion的质量会正向显著地影响作答质量。
+* 其他因素：通过回归分析发现，Preset会提高作答质量，且降低作答时间；Suggestion的个数没有一致地影响作答质量，会因为Preset与否而改变效果。
+* 结论：Chatbot能提高作答效率，但提供Chatbot时，需要注意chatbot的质量，否则效果会适得其反。Preset以及提高suggestions数量可能会提升作答质量。
+
