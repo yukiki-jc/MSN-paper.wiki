@@ -442,3 +442,15 @@ _Zihan Gao, Jiepu Jiang_
 * 其他因素：通过回归分析发现，Preset会提高作答质量，且降低作答时间；Suggestion的个数没有一致地影响作答质量，会因为Preset与否而改变效果。
 * 结论：Chatbot能提高作答效率，但提供Chatbot时，需要注意chatbot的质量，否则效果会适得其反。Preset以及提高suggestions数量可能会提升作答质量。
 
+## 2022-10-23
+**Mistify: Automating DNN Model Porting  for On-Device Inference at the Edge** <br>
+_Peizhen Guo, Bo Hu, Wenjun Hu_
+* DNN模型在边缘设备上应用广泛，然而将预训练模型移植到不同的边缘设备上需要消耗大量资源，包括人力和算力
+* 提出了Mistify，一个自动的DNN模型移植系统
+  * 基于常用的Adaptation算法，引入了Adaptation Executor，将适应过程分为四个步骤——减少人力
+  * 采用Collective Adaptation，在确定适应目标之后，将目标按照不严格->严格的要求排序形成树，子节点可以从父节点开始适应，而不用从原始模型开始适应——减少重复工作，从而减少时间
+  * 对于运行时产生的动态问题，提出两种path：foreground path指在adaptation中生成多个branch，根据目标选择相近的branch；background path指当出现新的目标时，将其插入原来的树中——二者均可在运行中根据目标变化快速适应，减少运行时间
+* Performance：
+  * 在超过100个适应目标时，在不同的模型上，使用Mistify可以实现10-70的加速比
+  * 与纯人工/半人工相比，使用Mistify大大减少了代码修改量（只需要修改一个文件），并且一直时间也从线性变为常数级别
+
