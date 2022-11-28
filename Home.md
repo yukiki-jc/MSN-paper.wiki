@@ -454,3 +454,12 @@ _Peizhen Guo, Bo Hu, Wenjun Hu_
   * 在超过100个适应目标时，在不同的模型上，使用Mistify可以实现10-70的加速比
   * 与纯人工/半人工相比，使用Mistify大大减少了代码修改量（只需要修改一个文件），并且一直时间也从线性变为常数级别
 
+## 2022-11-21
+**FedBalancer: Data and Pace Control for Efficient Federated Learning on Heterogeneous Clients** <br>
+_Jaemin Shin, Daejeon, Yuanchun Li, Yunxin Liu, Sung-Ju Lee_
+* 由于联邦学习设备的异质性，不同设备训练时间会有较大差异；由于数据的异质性，并非所有数据都对学习有效，且训练一段时间后，大多数数据的loss已经降到了较低值。因此需要对训练的ddl以及数据的采样采取一定的措施以解决上述的问题。
+* 提出了FedBalancer, 可以根据loss threshold选择数据，并且提出了DDL-E, 来衡量一个ddl的训练效率（单位时间内完成训练的客户端个数），从而选择最佳的ddl。
+  * 每个客户端将本地的最小loss和最大loss上传至服务器，服务器选出全局最小loss和全局最大loss，并且以此调整threshold，发送给客户端，客户端根据threshold选择loss更大的数据进行训练，这就避免了训练无效数据。
+  * 通过历史训练时间，估计新一轮客户端的所需训练时间，从而可以选取最佳的DDL-E的时间戳，以此作为训练的ddl。
+* Performance：
+  * 在CV和NLP的benchmark数据集上做了实验，并且与过往的联邦学习方法进行对比，发现FedBalancer在time-to-accuracy和最终的accuracy上都更优，达到了最高4.48x的加速比以及5%的训练准确率。
