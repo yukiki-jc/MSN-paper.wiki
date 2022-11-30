@@ -463,3 +463,13 @@ _Jaemin Shin, Daejeon, Yuanchun Li, Yunxin Liu, Sung-Ju Lee_
   * 通过历史训练时间，估计新一轮客户端的所需训练时间，从而可以选取最佳的DDL-E的时间戳，以此作为训练的ddl。
 * Performance：
   * 在CV和NLP的benchmark数据集上做了实验，并且与过往的联邦学习方法进行对比，发现FedBalancer在time-to-accuracy和最终的accuracy上都更优，达到了最高4.48x的加速比以及5%的训练准确率。
+
+## 2022-11-27
+**TinyNet: a Lightweight, Modular, and Unified Network Architecture for the Internet of Things** <br>
+_Wei Dong, Jiamei Lv, Gonglong Chen, Yihui Wang, Huikang Li, Yi Gao, Dinesh Bharadia_
+* 物联网增长迅速，但许多不同种的无线设备由于协议栈不同，无法直接互通，且大多数不支持ip，无法直接联网
+* 设计了TinyNet，解决如下挑战：
+  * 引入ip，让IoT设备可以与网络互通
+  * 在数据链路层和网络层引入了L2.5，统一多种无线电技术，向网络层提供统一接口
+  * 使用模块化、轻量级的设计，使得新协议能够较好的适配该结构
+* 实验表明，在实现上述功能的前提下，代码量和内存占用量均有显著降低，并且占空比仅轻微增加
