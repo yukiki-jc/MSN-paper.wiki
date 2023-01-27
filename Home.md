@@ -475,7 +475,7 @@ _Wei Dong, Jiamei Lv, Gonglong Chen, Yihui Wang, Huikang Li, Yi Gao, Dinesh Bhar
 * 实验表明，在实现上述功能的前提下，代码量和内存占用量均有显著降低，并且占空比仅轻微增加
 
 ## 2023-01-27
-**What Makes the Story Forward? Inferring Commonsense Explanations as Prompts for Future Event Generation**
+**What Makes the Story Forward? Inferring Commonsense Explanations as Prompts for Future Event Generation** <br>
 _Li Lin, Yixin Cao, Lifu Huang, Shu'Ang Li, Xuming Hu, Lijie Wen, and Jianmin Wang_
 * 当前对于未来事件生成 (Future Event Generation, FEG)和讲故事 (story telling)的任务，预训练的语言模型已经能够生成连贯的句子，但对于上下事件的内在逻辑联系还不够强烈，生成的结果比较笼统/不相关
 * 提出COEP：
