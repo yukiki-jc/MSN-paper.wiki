@@ -473,3 +473,18 @@ _Wei Dong, Jiamei Lv, Gonglong Chen, Yihui Wang, Huikang Li, Yi Gao, Dinesh Bhar
   * 在数据链路层和网络层引入了L2.5，统一多种无线电技术，向网络层提供统一接口
   * 使用模块化、轻量级的设计，使得新协议能够较好的适配该结构
 * 实验表明，在实现上述功能的前提下，代码量和内存占用量均有显著降低，并且占空比仅轻微增加
+
+## 2023-01-27
+**What Makes the Story Forward? Inferring Commonsense Explanations as Prompts for Future Event Generation**
+_Li Lin, Yixin Cao, Lifu Huang, Shu'Ang Li, Xuming Hu, Lijie Wen, and Jianmin Wang_
+* 当前对于未来事件生成 (Future Event Generation, FEG)和讲故事 (story telling)的任务，预训练的语言模型已经能够生成连贯的句子，但对于上下事件的内在逻辑联系还不够强烈，生成的结果比较笼统/不相关
+* 提出COEP：
+  * Inference Module (IM)：利用BART微调而成，可以知晓事件主体的心理状态/意图/感情等等
+  * Generation Module (GM)：也是利用BART微调，学习事件依序推进的内在联系
+  * IM产生一个prompt帮助GM生成后续事件
+  * 微调通过数据集制作的知识图谱进行
+* 实验：
+  * FEG：比当前用于下文预测的模型表现的都好，更接近golden story
+  * story telling：在基本所有评估metrics上表现的都很好，生成的故事更有多样性
+  * case study：选取了一些个例，检测了COEP模型生成prompt的有效性；并对表现不好的案例进行分析，存在开放式结尾而与数据集中后续故事不相符的情况；说明了人工检验的必要性
+* 未来希望能迁移到更高端的模型 (e.g. GPT-3)；模块化处理使得应用拓展十分方便，不需要完整训练模型，只需要训练IM和GM两个模块，可以迁移到文章总结、对话生成等任务
