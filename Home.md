@@ -474,6 +474,30 @@ _Wei Dong, Jiamei Lv, Gonglong Chen, Yihui Wang, Huikang Li, Yi Gao, Dinesh Bhar
   * 使用模块化、轻量级的设计，使得新协议能够较好的适配该结构
 * 实验表明，在实现上述功能的前提下，代码量和内存占用量均有显著降低，并且占空比仅轻微增加
 
+## 2023-01-20
+**AccelTCP: Accelerating Network Applications with Stateful TCP Offloading** <br>
+_YoungGyoun Moon and SeungEon Lee, KAIST; Muhammad Asim Jamshed, Intel Labs; KyoungSoo Park, KAIST_
+* 随着技术发展，网络带宽的增长和 CPU 的处理能力的提升速率不同，带宽增长的很快，而 CPU 的处理能力增长较慢；有一些优化技术能够减少 CPU 的使用，然而这些技术会天然的被限制，因为 TCP 本身的设计就比较复杂，只要在主机上进行处理，就会有一定的计算开销。
+* 现实生活中存在许多生命周期短的 TCP 连接，创建连接后仅进行少量的数据传输，这就使得建立连接的开销占比比较大；对于 L7 Proxy，需要同时跟客户端和服务端建立连接，并且经过多次拷贝传输数据，开销较大。
+* 提出了 AccelTCP，将建立连接和关闭连接以及连接嫁接的功能放到了网卡上，大大减轻了 CPU 的负担。
+* 建立连接：网卡收到建立连接包后，回复 SYN Cookie 给对端，等待对端的响应 Cookie + 1；验证响应后，将相应的 TCP 设置参数通过以太网的包头发送给 host，状态传递给主机，建立连接成功。
+* 关闭连接：主机发出最后一段数据并且关闭连接，将状态信息重新传给网卡。网卡收到消息后缓存最后一段数据，对其进行拥塞控制、可靠传输等管理，在收到最后一个 ACK FIN 后，清除该连接的状态，关闭连接。
+* 连接嫁接：代理服务器跟客户端和服务端建立好连接后，主机发出嫁接请求，网卡随后接管两条连接的状态，将数据在网卡进行转发，而不需要传至主机。
+* 实验：
+  * AccelTCP 与 mTCP、mTCP（持续连接）进行对比，AccelTCP 每秒处理网络请求的次数接近 mTCP（持续连接），是 mTCP 的 2-4 倍，说明已经大大减小了建立连接所占用的开销。
+  * 在真实场景的 Redis 应用中，使用 Facebook 的 USR Workload 进行测试（短连接负载），AccelTCP 是 mTCP 的 2.2 倍；在 HAProxy 应用中（代理服务器转发负载测试），处理速度是 mTCP 的 11.8 倍。
+
+* 提出COEP：
+  * Inference Module (IM)：利用BART微调而成，可以知晓事件主体的心理状态/意图/感情等等
+  * Generation Module (GM)：也是利用BART微调，学习事件依序推进的内在联系
+  * IM产生一个prompt帮助GM生成后续事件
+  * 微调通过数据集制作的知识图谱进行
+* 实验：
+  * FEG：比当前用于下文预测的模型表现的都好，更接近golden story
+  * story telling：在基本所有评估metrics上表现的都很好，生成的故事更有多样性
+  * case study：选取了一些个例，检测了COEP模型生成prompt的有效性；并对表现不好的案例进行分析，存在开放式结尾而与数据集中后续故事不相符的情况；说明了人工检验的必要性
+* 未来希望能迁移到更高端的模型 (e.g. GPT-3)；模块化处理使得应用拓展十分方便，不需要完整训练模型，只需要训练IM和GM两个模块，可以迁移到文章总结、对话生成等任务
+
 ## 2023-01-27
 **What Makes the Story Forward? Inferring Commonsense Explanations as Prompts for Future Event Generation** <br>
 _Li Lin, Yixin Cao, Lifu Huang, Shu'Ang Li, Xuming Hu, Lijie Wen, and Jianmin Wang_
