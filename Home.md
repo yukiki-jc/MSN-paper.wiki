@@ -513,7 +513,7 @@ _Li Lin, Yixin Cao, Lifu Huang, Shu'Ang Li, Xuming Hu, Lijie Wen, and Jianmin Wa
   * case study：选取了一些个例，检测了COEP模型生成prompt的有效性；并对表现不好的案例进行分析，存在开放式结尾而与数据集中后续故事不相符的情况；说明了人工检验的必要性
 * 未来希望能迁移到更高端的模型 (e.g. GPT-3)；模块化处理使得应用拓展十分方便，不需要完整训练模型，只需要训练IM和GM两个模块，可以迁移到文章总结、对话生成等任务
 
-## 2023-2-10
+## 2023-02-10
 
 **Packet Order Matters! Improving Application Performance by Deliberately Delaying Packets**
 Hamid Ghasemirahni, Tom Barbette, Georgios P. Katsikas, and Alireza Farshin, KTH Royal Institute of Technology; Amir Roozbeh, KTH Royal Institute of Technology and Ericsson Research; Massimo Girondi, Marco Chiesa, Gerald Q. Maguire Jr., and Dejan Kostić, KTH Royal Institute of Technology
