@@ -515,8 +515,8 @@ _Li Lin, Yixin Cao, Lifu Huang, Shu'Ang Li, Xuming Hu, Lijie Wen, and Jianmin Wa
 
 ## 2023-02-10
 
-**Packet Order Matters! Improving Application Performance by Deliberately Delaying Packets**
-Hamid Ghasemirahni, Tom Barbette, Georgios P. Katsikas, and Alireza Farshin, KTH Royal Institute of Technology; Amir Roozbeh, KTH Royal Institute of Technology and Ericsson Research; Massimo Girondi, Marco Chiesa, Gerald Q. Maguire Jr., and Dejan Kostić, KTH Royal Institute of Technology
+**Packet Order Matters! Improving Application Performance by Deliberately Delaying Packets** <br>
+*Hamid Ghasemirahni, Tom Barbette, Georgios P. Katsikas, and Alireza Farshin, KTH Royal Institute of Technology; Amir Roozbeh, KTH Royal Institute of Technology and Ericsson Research; Massimo Girondi, Marco Chiesa, Gerald Q. Maguire Jr., and Dejan Kostić, KTH Royal Institute of Technology*
 
 * 当今网络应用在高数据速率下实现低延迟，很大程度上取决于传入流量如何与系统的缓存交互。传入的数据包如果具有高时间和空间局部性则会对与缓存交互带来很大的好处。文章尝试分析包顺序对网络应用的影响程度；分析对现实网络包数据重排序的可能性；提出了Reframer对包进行重排序并验证其性能。
 
