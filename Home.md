@@ -527,3 +527,23 @@ _Li Lin, Yixin Cao, Lifu Huang, Shu'Ang Li, Xuming Hu, Lijie Wen, and Jianmin Wa
   * Reframer的设计、实现和评估：提出了包分类、缓冲的软件Reframer，主要数据结构为一个Hash表和一个双向链表。能够对来自不同流的数据包缓冲、重排序，并根据不同的调度策略发出。实验证明将Reframer部署在专门的服务器/DUT服务器上都能带来明显的性能提升，并且Reframer的带宽和性能提升效果随着并行运行它的核心数的增加而线性提升，具有良好的可扩展性。
 
 * 未来的工作可以针对heavy hitter设计单独的判断和优化办法。
+
+## 2023-03-05
+
+**An Empirical Study on How People Perceive AI-generated Music** <br>
+*Hyeshin Chu, et al., UNIST*
+
+* 社交平台需要大量的有吸引力的内容，包括视频和音乐；但是商业音乐可能会有一些版权限制，可能并不能完全随便使用。近几年出现了AI生成音乐的模型，所以让一般人能够更容易地作曲。然而之前的研究比较少关注人们对于生成音乐的主观感受，以及什么因素是最影响人们的对一个音乐的整体评价的。另外，过往研究主要关注一些客观的评价指标，比如图灵测试；比较少关注主观的评价（如旋律性、丰富性等），对这些主观指标暂时没有一个统一的定义，也没有比较不同模型生成的音乐的区别。
+
+* 模型选取：本文首先对已有模型按照 Voice Texture Task Architecture 四个标准进行分类，并且对两种 task （conditional 和 unconditional）各选取了 3 个 single-voice、polyphony 的 SOAT 模型进行后续研究。随后利用 MAESTRO 对模型进行训练。  
+
+* 指标选取：本文总结了过往研究中的主观评价指标，共 39 种，首先被分为 14 类，随后进一步总结为 9 类。如，创造力、自然程度、旋律性等。
+
+* User Study：在网络上招募志愿者，每个志愿者需要完成三个部分的问卷：1. 背景调查，包括性别年龄教育程度以及对音乐的了解程度；2.听总共 9 首 AI 生成的歌曲，随后为这些歌曲按照上面的 9 种指标进行打分；3. 提供关于上述评价指标的意见，并且反馈哪个评价指标是最重要、最不重要。
+
+* 结果分析：
+  * 在 6 个模型中，同一个模型生成的三首歌曲得到的分数没有显著性差异。
+  * 其中 3 个模型的平均 creativity 得分都较低
+  * Compound Words Transformer 在 Melodiousness 上有最高的得分，Music Transformer 在 Richness 上有最高的得分；Transformer GANs 在 Coherence 上有最高的得分，Theme Transformer 在 Structureness 上有最高的得分。
+
+* 经验总结：大众最关注的指标是 Melodiousness，其次是 Naturalness；评价 AI 生成的音乐需要明确的评价指标；人们需要对 AI 生成的音乐有一定的控制能力，如情感、节奏等；人们希望能够通过 catchiness、familiarity 以及 replayability 对音乐进行评价。
