@@ -547,3 +547,17 @@ _Li Lin, Yixin Cao, Lifu Huang, Shu'Ang Li, Xuming Hu, Lijie Wen, and Jianmin Wa
   * Compound Words Transformer 在 Melodiousness 上有最高的得分，Music Transformer 在 Richness 上有最高的得分；Transformer GANs 在 Coherence 上有最高的得分，Theme Transformer 在 Structureness 上有最高的得分。
 
 * 经验总结：大众最关注的指标是 Melodiousness，其次是 Naturalness；评价 AI 生成的音乐需要明确的评价指标；人们需要对 AI 生成的音乐有一定的控制能力，如情感、节奏等；人们希望能够通过 catchiness、familiarity 以及 replayability 对音乐进行评价。
+
+## 2023-03-12
+**Modeling Context-aware Features for Cognitive Diagnosis in Student Learning** <br>
+_Yuqiang Zhou, Qi Liu,∗, Jinze Wu, Fei Wang, Zhenya Huang, Wei Tong, Hui Xiong, Enhong Chen, Jianhui Ma_
+* 教育环境（educational context）对于学生的认知水平有很大影响，教育环境在传统的教育学领域经常被讨论，但没有人将其融入认知诊断的研究中
+* 主要挑战：教育环境多，难以量化；相同教育环境对不同学生的影响也不同——个性化的（同一节辅导课对好学/旷课学生的影响不同）；不同教育环境因素之间有关联（家庭富裕可能更有可能给孩子提供更多辅导课）
+* 问题定义：给定学生的（教育环境）（过往练习）两个数据，预测学生（表现情况），以说明该方法可以知晓学生的认知水平
+* 设计了一个二阶段的ECD（educational context-aware cognitive diagnosis）框架：
+  * 教育环境建模阶段：用一个多层attention网络，其中，将学生个人特质embed，计算不同context的影响程度，考虑不同context之间的联系等等，最终可以得到context对各个学生对影响
+  * 诊断优化：将刚刚得到的context的影响，与学生的（过往练习）记录结合，运用已有的认知诊断方法，推断学生表现
+* 实验：
+  * 数据集：PISA（73个国家15岁小孩的教育环境、表现……各种数据，赞誉很高的一个数据集），选取了亚洲、欧洲、美国三个地区的数据，去掉了context记录小于20条的数据
+  * 两种baseline：单纯用认知诊断方法，不考虑context；用不同模型提取context信息，与他们的模型对比
+  * 结果：他们的方法对于所有baseline都是最好的；消融实验证明他们每一层的attention都是有用的；他们得到的对不同地区学生水平的评分与PISA的结果是一致的
