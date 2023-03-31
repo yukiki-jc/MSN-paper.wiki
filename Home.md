@@ -596,3 +596,14 @@ _Yuqiang Zhou, Qi Liu,∗, Jinze Wu, Fei Wang, Zhenya Huang, Wei Tong, Hui Xiong
   * 人与系统之间的协同作用是不对称的。
 
 * 未来工作：VALID+，让外卖员手机也成为广播终端，从而利用外卖员相遇等机会监测物理流程中的更多环节。
+
+## 2023-03-31
+**What Makes Your Data Unavailable To Deep Learning?** <br>
+_Da Yu, Huishuai Zhang, Wei Chen, Jian Yin, Tie-Yan Liu_
+* 研究了clean-label availability attacks的工作原理。
+* 将现有可用性攻击模型生成的干扰用t-SNE降维，作图发现干扰都线性可分；进一步用线性模型做分类任务，证明生成的干扰确实具有线性可分性。
+* 进行实验证明线性可分干扰可以实现可用性攻击：
+  * 提出了算法生成线性可分干扰，添加到数据集后观察到test accuracy有明显下降。
+  * 进行复杂度分析，发现提出的方法较原有攻击模型快非常多。
+  * 进一步实验，证明提出的方法在不同情况 (certain classes, different percentage, different dataset and model) 下都能实现可用性攻击。
+* 提出了一种想法/假设：可用性攻击和捷径学习本质相同，模型将扰动提供的少量信息作为捷径进行学习；所以得出了DNN对于捷径学习比原以为的更脆弱的结论。
