@@ -607,3 +607,17 @@ _Da Yu, Huishuai Zhang, Wei Chen, Jian Yin, Tie-Yan Liu_
   * 进行复杂度分析，发现提出的方法较原有攻击模型快非常多。
   * 进一步实验，证明提出的方法在不同情况 (certain classes, different percentage, different dataset and model) 下都能实现可用性攻击。
 * 提出了一种想法/假设：可用性攻击和捷径学习本质相同，模型将扰动提供的少量信息作为捷径进行学习；所以得出了DNN对于捷径学习比原以为的更脆弱的结论。
+
+## 2023-04-22
+**Learning Multiple Stock Trading Patterns with Temporal Routing Adaptor and Optimal Transport** <br>
+_Hengxu Lin, Dong Zhou, Weiqing Liu, Jiang Bian_
+* 股市存在多种买股策略，例如根据公司运营状况、根据该股历史表现等，不同时期流行的不同的买股策略会影响股价。默认使用一种买股策略来进行预测是不合理的
+* 提出了TRA：由一组预测器predictors和一个路由器router组成：
+  * 不同预测器对应于不同的主流买股策略
+  * 路由器根据backbone model给出的latent representation以及历史预测器的表现两种信息，选择当前最适合的预测器进行股价预测
+  * 只改变backbone model（ALSTM或transformer）的最后一层，防止引入过多参数带来过拟合，同时确保表现不会下降（K=1就是原来的backbone model）
+  * 引入了optimal transport来使得分配给不同预测器的信息更均衡，防止出现所有samples都交给一个预测器处理的情况
+* 实验：
+  * 选用了A股的历史信息（CSI800）作为数据集
+  * 他们的模型（ALSTM+TRA 和 trans + TRA）相比于所有基线模型，表现的都要好
+  * 查看了用单一预测器预测股价的情况，验证了router选择预测器的合理性和有效性
