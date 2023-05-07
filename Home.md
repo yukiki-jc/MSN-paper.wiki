@@ -621,3 +621,34 @@ _Hengxu Lin, Dong Zhou, Weiqing Liu, Jiang Bian_
   * 选用了A股的历史信息（CSI800）作为数据集
   * 他们的模型（ALSTM+TRA 和 trans + TRA）相比于所有基线模型，表现的都要好
   * 查看了用单一预测器预测股价的情况，验证了router选择预测器的合理性和有效性
+
+## 2023-05-07
+
+**Knowledge-enhanced Black-box Attacks for Recommendations** <br>
+*Jingfan Chen, Wenqi Fan, Guanghui Zhu, Xiangyu Zhao, Chunfeng Yuan, Qing Li, and Yihua Huang.* <br>
+*In Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '22). Association for Computing Machinery, New York, NY, USA, 108–117. https://doi.org/10.1145/3534678.3539359*
+
+* 研究背景：最近的研究表明，基于深度神经网络的推荐系统容易受到对抗性攻击，攻击者可以将精心制作的虚假用户配置文件（即虚假用户与之交互的一组项目）注入目标推荐系统以实现恶意目的，例如提升或降级一组目标项目。黑盒设置下进行对抗性攻击更为实用，攻击者无法轻易访问目标系统的体系结构/参数和训练数据。然而，由于目标系统的资源有限，在黑盒设置下生成高质量的虚假用户配置文件相当具有挑战性。为了应对这一挑战，这项工作通过利用项目的知识图谱引入了一种从可公开访问的数据获得丰富的辅助知识来增强虚假用户配置文件的生成的策略。本文提出了一种知识图增强的黑盒攻击框架（KGAttack），通过深度强化学习技术有效地学习攻击策略，其中知识图被无缝集成到分层策略网络中，以生成用于执行对抗性黑盒攻击的虚假用户配置文件。对各种真实世界数据集的综合实验证明了所提出的攻击框架在黑盒设置下的有效性。
+  
+* 系统架构：
+  * KG：知识图谱（Knowledge Graph），用于增强虚假用户配置文件的生成。
+  * Knowledge-enhanced state representation learning：将知识图谱信息转化为神经网路能够利用的信息形式，并通过深度学习学习应该选择的部分数据。
+  * Knowledge-enhanced candidates selection：根据知识图谱提供的信息，在知识图谱中以锚定项目寻找相关实体，作为虚假用户配置文件的候选项目返回。
+  * Hierarchical policy networks：两层的网络架构，第一层是根据知识图谱增强的信息选择锚定项目，第二层是从返回的候选项目中选出真正被加入到虚假用户配置文件的项目。
+  * Injection attack and queries：将生成好的虚假用户配置文件（达到设置的长度）通过虚假用户的行为注入到被攻击的推荐系统中，并且通过安插在被攻击系统中的间谍用户查询推荐排名来获得本次攻击的奖励函数。
+
+* 数据集：
+  * MovieLens-1M (ML-1M)：包含用户交互信息的电影相关推荐数据。
+  * Book-Crossing：包含用户和书籍的交互信息的书籍相关推荐数据。
+  * Last.FM：包含用户和歌曲的交互信息的歌曲相关推荐数据。
+
+* 实验：
+  * BaseLine设置：
+    * 传统攻击方法：随机选择、根据目标选择、引入知识增强的目标选择等。
+    * 基于强化学习（RL）的攻击方法：PoisonRec（之前的相关工作），引入知识增强的PoisonRec
+    * KGAttack及其变体
+  * 消融实验：证明了系统架构中各个部分都是有效果的。
+  * 逃逸实验：证明了KGAttack在逃逸实验中的表现优于其他baseline。
+  * 毒性注入实验：证明了KGAttack在毒性注入实验中的表现优于其他baseline。
+
+* 总结：提出了基于知识图谱的知识增强型表征学习架构，并用于生成虚假用户配置文件以攻击目标推荐系统。效果优于目前的所有Baseline。
